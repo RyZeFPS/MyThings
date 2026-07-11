@@ -83,6 +83,7 @@ export default function VaultScreen() {
         horizontal
         keyboardShouldPersistTaps="handled"
         showsHorizontalScrollIndicator={false}
+        style={styles.filterScroller}
       >
         {VAULT_SEGMENTS.map((option) => (
           <AppPill
@@ -147,8 +148,14 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
   },
   filters: {
+    alignItems: "center",
     gap: spacing[2],
     paddingRight: spacing[5],
+  },
+  filterScroller: {
+    flexGrow: 0,
+    flexShrink: 0,
+    maxHeight: 44,
   },
   resultHeader: {
     alignItems: "center",

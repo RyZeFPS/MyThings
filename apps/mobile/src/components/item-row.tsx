@@ -60,10 +60,12 @@ const styles = StyleSheet.create({
   copy: {
     flex: 1,
     gap: spacing[1],
+    minWidth: 0,
   },
   trailing: {
     alignItems: "center",
     flexDirection: "row",
+    flexShrink: 0,
     gap: spacing[1],
   },
   money: {

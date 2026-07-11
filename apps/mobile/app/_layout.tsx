@@ -11,8 +11,6 @@ import { StatusBar } from "expo-status-bar";
 import { View } from "react-native";
 import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context";
 
-import "../global.css";
-
 import { DemoInventoryProvider } from "../src/state/demo-inventory";
 
 export default function RootLayout() {
