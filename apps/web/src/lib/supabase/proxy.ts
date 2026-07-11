@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import type { Database } from "@mythings/api-client";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { getSupabasePublicConfig } from "./config";
@@ -8,7 +9,7 @@ export async function refreshSupabaseSession(request: NextRequest) {
   if (config === null) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
-  const supabase = createServerClient(config.url, config.publishableKey, {
+  const supabase = createServerClient<Database>(config.url, config.publishableKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (cookiesToSet) => {

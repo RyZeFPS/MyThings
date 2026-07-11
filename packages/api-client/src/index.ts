@@ -1,4 +1,13 @@
 export type { Session, SupabaseClient, User } from "@supabase/supabase-js";
+export type {
+  CompositeTypes,
+  Database,
+  Enums,
+  Json,
+  Tables,
+  TablesInsert,
+  TablesUpdate,
+} from "./database.types";
 
 export const SPACE_KINDS = ["personal", "home", "business", "team"] as const;
 export const SPACE_ROLES = ["owner", "admin", "manager", "member", "viewer"] as const;
@@ -42,4 +51,4 @@ export function resolveSupabasePublicConfig(
  */
 export type DatabaseContractStatus = "not-generated" | "generated";
 
-export const databaseContractStatus: DatabaseContractStatus = "not-generated";
+export const databaseContractStatus: DatabaseContractStatus = "generated";

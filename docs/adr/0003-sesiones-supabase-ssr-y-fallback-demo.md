@@ -5,10 +5,10 @@
 
 ## Contexto
 
-Hito 2 necesita compartir una sesión entre el navegador, los Server Components y el
-proxy de Next.js. La integración oficial actual utiliza `@supabase/ssr`, cuyo paquete
-todavía advierte que su API puede cambiar. También necesitamos que el repositorio siga
-siendo ejecutable antes de disponer de un proyecto Supabase o de Docker local.
+Hito 2 necesita compartir una sesión entre el navegador, los Server Components y el proxy
+de Next.js. La integración oficial actual utiliza `@supabase/ssr`, cuyo paquete todavía
+advierte que su API puede cambiar. También necesitamos que el repositorio siga siendo
+ejecutable antes de disponer de un proyecto Supabase o de Docker local.
 
 ## Decisión
 

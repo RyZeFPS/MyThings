@@ -1,6 +1,6 @@
 import "react-native-url-polyfill/auto";
 
-import { resolveSupabasePublicConfig } from "@mythings/api-client";
+import { resolveSupabasePublicConfig, type Database } from "@mythings/api-client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient } from "@supabase/supabase-js";
 import { AppState, Platform } from "react-native";
@@ -15,7 +15,7 @@ export const isMobileSupabaseConfigured = config !== null;
 export const mobileSupabase =
   config === null
     ? null
-    : createClient(config.url, config.publishableKey, {
+    : createClient<Database>(config.url, config.publishableKey, {
         auth: {
           autoRefreshToken: true,
           detectSessionInUrl: false,
