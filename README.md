@@ -1789,7 +1789,7 @@ instalar.
 | ---------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0. Fundaciones               | En cierre | Monorepo, scripts, CI, Supabase local y ADR implementados. `pnpm check` pasa; falta ejecutar pgTAP con Docker y validar una sesión nativa.                                                 |
 | 1. Design system y prototipo | En cierre | Web y móvil comparten tokens, seed, navegación, alta, persistencia local, detalle, selector y modo empresa. E2E web y revisión visual pasan; falta smoke en dispositivo o emulador nativo. |
-| 2. Auth y espacios           | Pendiente |                                                                                                                                                                                            |
+| 2. Auth y espacios           | En curso  | Migración de perfiles, espacios, miembros, RLS y Storage privado; clientes de sesión web/móvil y acceso por enlace mágico implementados. Falta aplicar y probar pgTAP con Docker, conectar un proyecto y sustituir el selector demo por datos reales. |
 | 3. Objeto vertical           | Pendiente |                                                                                                                                                                                            |
 | 4. Privacidad y publicación  | Pendiente |                                                                                                                                                                                            |
 | 5. Préstamo y transferencia  | Pendiente |                                                                                                                                                                                            |
@@ -1808,6 +1808,9 @@ instalar.
   porque este equipo no dispone de Docker Desktop ni del daemon `docker_engine`.
 - El export de Expo web es correcto. La ejecución Android/iOS queda pendiente de un
   emulador o dispositivo; iOS requiere además un host macOS para el simulador nativo.
+- Hito 2 incorpora una migración versionada y 19 comprobaciones pgTAP de aislamiento,
+  roles y Storage. Los clientes web y móvil compilan con fallback explícito a la demo;
+  las pruebas SQL aún no se han ejecutado porque falta Docker Desktop.
 
 ## 24. Primera tarea para Codex
 
