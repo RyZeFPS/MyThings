@@ -17,8 +17,6 @@
     "ios": {
       "supportsTablet": true
     },
-    "android": {
-      "edgeToEdgeEnabled": true
-    }
+    "android": {}
   }
 }
