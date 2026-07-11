@@ -6,7 +6,6 @@ import {
   CalendarClock,
   CircleCheck,
   Clock3,
-  LockKeyhole,
   ShieldCheck,
 } from "lucide-react";
 
@@ -17,16 +16,12 @@ import {
   PERSONAL_SPACE_ID,
   type ItemCategory,
 } from "@mythings/domain";
-import {
-  Card,
-  DemoBadge,
-  ObjectCover,
-  PrivacyIndicator,
-  Skeleton,
-  ValueDisplay,
-} from "@mythings/ui-web";
+import { Card, DemoBadge, PrivacyIndicator } from "@mythings/ui-web";
 
 import { useLocalItems } from "@/data/local-items";
+
+import { PortfolioOverview } from "./portfolio-overview";
+import { RecentItemsCarousel } from "./recent-items-carousel";
 
 const categoryCopy: Record<
   ItemCategory,
@@ -44,7 +39,7 @@ const categoryCopy: Record<
 };
 
 export function HomeClient() {
-  const { localItems, loading } = useLocalItems();
+  const { localItems } = useLocalItems();
   const items = [...localItems, ...demoItems];
   const summary = calculatePortfolioSummary(items, PERSONAL_SPACE_ID);
   const recentItems = [...items]
@@ -77,49 +72,14 @@ export function HomeClient() {
         </Link>
       </div>
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-[1.5fr_0.9fr]">
-        <Card className="relative overflow-hidden p-6 sm:p-8">
-          <div className="absolute right-0 top-0 h-full w-2/5 bg-[radial-gradient(circle_at_center,rgb(21_94_239_/_10%),transparent_65%)]" />
-          <div className="relative">
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-sm font-semibold text-muted">
-                Tu patrimonio físico estimado
-              </p>
-              <LockKeyhole
-                aria-label="Visible solo para ti"
-                className="size-5 text-brand"
-              />
-            </div>
-            {loading ? (
-              <Skeleton className="mt-5 h-12 w-52" />
-            ) : (
-              <ValueDisplay
-                className="mt-4"
-                value={formatMoney(summary.totalValueMinor, summary.currency)}
-                note="Valores manuales y de demostración · no es una tasación"
-              />
-            )}
-
-            <div className="mt-8 grid grid-cols-3 divide-x divide-line border-t border-line pt-6">
-              <div className="pr-4">
-                <p className="text-2xl font-bold tabular-nums">{summary.itemCount}</p>
-                <p className="mt-1 text-xs font-semibold text-muted">objetos</p>
-              </div>
-              <div className="px-4">
-                <p className="text-2xl font-bold tabular-nums">
-                  {summary.activeWarrantyCount}
-                </p>
-                <p className="mt-1 text-xs font-semibold text-muted">garantías</p>
-              </div>
-              <div className="pl-4">
-                <p className="text-2xl font-bold tabular-nums">
-                  {summary.activeLoanCount}
-                </p>
-                <p className="mt-1 text-xs font-semibold text-muted">préstamos</p>
-              </div>
-            </div>
-          </div>
-        </Card>
+      <div className="mt-10 grid items-stretch gap-5 lg:grid-cols-[1.72fr_0.68fr]">
+        <PortfolioOverview
+          activeLoanCount={summary.activeLoanCount}
+          activeWarrantyCount={summary.activeWarrantyCount}
+          currency={summary.currency}
+          itemCount={summary.itemCount}
+          totalValueMinor={summary.totalValueMinor}
+        />
 
         <Card className="flex flex-col justify-between bg-brand-soft p-6 sm:p-8">
           <div>
@@ -243,42 +203,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      <section className="mt-14" aria-labelledby="recent-heading">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold text-brand">A mano</p>
-            <h2
-              id="recent-heading"
-              className="mt-2 text-3xl font-bold tracking-[-0.04em]"
-            >
-              Añadidos recientemente
-            </h2>
-          </div>
-          <Link
-            href="/app/things"
-            className="text-sm font-semibold text-brand hover:underline"
-          >
-            Ver todos
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-flow-col auto-cols-[minmax(210px,1fr)] gap-4 overflow-x-auto pb-4">
-          {recentItems.map((item) => (
-            <Link
-              key={item.id}
-              href={`/app/things/${item.id}`}
-              className="group rounded-collection bg-white p-3 focus-visible:outline-2 focus-visible:outline-brand"
-            >
-              <ObjectCover category={item.category} name={item.name} />
-              <p className="mt-3 truncate font-bold text-ink group-hover:text-brand">
-                {item.name}
-              </p>
-              <p className="mt-1 text-sm font-medium text-muted">
-                {formatMoney(item.currentValueMinor, item.currency)}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <RecentItemsCarousel items={recentItems} />
 
       <section className="mt-14 grid gap-6 border-t border-line pt-10 lg:grid-cols-[0.7fr_1.3fr]">
         <div>
