@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Boxes, ChevronLeft, Clock3, ShieldCheck } from "lucide-react";
+import { Boxes, ChevronLeft, Clock3, Plus, ShieldCheck } from "lucide-react";
 
 import { DemoBadge } from "@mythings/ui-web";
 
@@ -37,6 +37,14 @@ export default async function BusinessLayout({
             spaces={account?.spaces}
             variant="business"
           />
+          {account === null ? null : (
+            <Link
+              className="mt-2 flex min-h-10 items-center justify-center gap-2 rounded-control border border-line bg-white px-3 text-xs font-bold text-muted transition hover:border-brand/30 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+              href="/app/spaces/new"
+            >
+              <Plus aria-hidden className="size-4" /> Crear otro espacio
+            </Link>
+          )}
         </div>
 
         <div className="mt-8">
@@ -91,9 +99,8 @@ export default async function BusinessLayout({
             <ChevronLeft aria-hidden className="size-4" /> Espacio personal
           </Link>
           <div className="mt-3 flex items-center justify-between gap-2 px-1">
-            {account === null ? (
-              <DemoBadge />
-            ) : (
+            <DemoBadge />
+            {account === null ? null : (
               <form action={signOut}>
                 <button
                   className="text-xs font-bold text-muted hover:text-ink"

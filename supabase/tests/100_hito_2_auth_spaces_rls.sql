@@ -32,19 +32,42 @@ values
   );
 
 select results_eq(
-  $$ select count(*)::bigint from public.profiles $$,
+  $$
+    select count(*)::bigint
+    from public.profiles
+    where id in (
+      '10000000-0000-4000-8000-000000000001',
+      '20000000-0000-4000-8000-000000000002'
+    )
+  $$,
   $$ values (2::bigint) $$,
   'signup trigger creates one profile per auth user'
 );
 
 select results_eq(
-  $$ select count(*)::bigint from public.spaces where kind = 'personal' $$,
+  $$
+    select count(*)::bigint
+    from public.spaces
+    where kind = 'personal'
+      and created_by in (
+        '10000000-0000-4000-8000-000000000001',
+        '20000000-0000-4000-8000-000000000002'
+      )
+  $$,
   $$ values (2::bigint) $$,
   'signup trigger creates one personal space per auth user'
 );
 
 select results_eq(
-  $$ select count(*)::bigint from public.space_members where role = 'owner' $$,
+  $$
+    select count(*)::bigint
+    from public.space_members
+    where role = 'owner'
+      and user_id in (
+        '10000000-0000-4000-8000-000000000001',
+        '20000000-0000-4000-8000-000000000002'
+      )
+  $$,
   $$ values (2::bigint) $$,
   'each new user owns their personal space'
 );

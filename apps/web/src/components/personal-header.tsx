@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogOut, Plus, Search } from "lucide-react";
+import { Building2, LogOut, Plus, Search } from "lucide-react";
 
 import { DemoBadge } from "@mythings/ui-web";
 
@@ -60,12 +60,22 @@ export function PersonalHeader({ account }: { readonly account: AccountContext |
         </form>
 
         <div className="hidden items-center gap-2 md:flex">
-          {account === null ? <DemoBadge /> : null}
+          <DemoBadge />
           <SpaceSwitcher
             activeSpaceId={account?.activeSpaceId}
             mode="personal"
             spaces={account?.spaces}
           />
+          {account === null ? null : (
+            <Link
+              className="grid size-10 place-items-center rounded-control text-muted transition hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+              href="/app/spaces/new"
+              title="Crear espacio empresarial"
+            >
+              <Building2 aria-hidden className="size-4" />
+              <span className="sr-only">Crear espacio empresarial</span>
+            </Link>
+          )}
         </div>
 
         <Link
@@ -112,6 +122,14 @@ export function PersonalHeader({ account }: { readonly account: AccountContext |
             {item.label}
           </Link>
         ))}
+        {account === null ? null : (
+          <Link
+            className="shrink-0 rounded-control px-3 py-2 text-sm font-semibold text-brand hover:bg-white"
+            href="/app/spaces/new"
+          >
+            Crear empresa
+          </Link>
+        )}
       </nav>
     </header>
   );

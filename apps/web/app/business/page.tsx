@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AlertTriangle, MapPin, Users } from "lucide-react";
+import { AlertTriangle, CircleCheck, MapPin, Users } from "lucide-react";
 
 import { demoBusinessItems } from "@mythings/demo-data";
 import {
@@ -13,7 +13,12 @@ export const metadata: Metadata = { title: "Inventario de empresa" };
 
 const people = ["Alex", "Marta", "Diego", "Sin asignar"] as const;
 
-export default function BusinessPage() {
+export default async function BusinessPage({
+  searchParams,
+}: {
+  readonly searchParams: Promise<{ readonly created?: string | string[] }>;
+}) {
+  const { created } = await searchParams;
   const summary = calculatePortfolioSummary(demoBusinessItems, BUSINESS_SPACE_ID);
   const locations = new Set(
     demoBusinessItems.map((item) => item.location).filter(Boolean),
@@ -24,6 +29,20 @@ export default function BusinessPage() {
 
   return (
     <main className="mx-auto max-w-[1480px] p-4 sm:p-8 lg:p-10">
+      {created === "1" ? (
+        <div
+          className="mb-6 flex items-start gap-3 rounded-collection border border-success/20 bg-success/10 px-4 py-3 text-sm text-ink"
+          role="status"
+        >
+          <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-success" />
+          <div>
+            <p className="font-bold">Espacio creado correctamente</p>
+            <p className="mt-0.5 text-xs leading-5 text-muted">
+              Ya está activo y puedes volver al espacio personal desde el selector.
+            </p>
+          </div>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-brand">

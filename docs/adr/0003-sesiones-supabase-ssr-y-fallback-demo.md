@@ -15,6 +15,8 @@ ejecutable antes de disponer de un proyecto Supabase o de Docker local.
 - Usar `@supabase/ssr` fijado exactamente a la versión `0.12.0`, siguiendo el patrón
   oficial de clientes separados para navegador y servidor.
 - Renovar la sesión en `proxy.ts` y comprobarla mediante `auth.getClaims()`.
+- Ofrecer correo y contraseña como acceso principal, con registro y recuperación PKCE;
+  conservar el magic link para cuentas existentes como alternativa sin contraseña.
 - Mantener las rutas de demostración disponibles cuando las variables públicas no estén
   completas. En ese estado no se crea ningún cliente remoto ni se presenta la demo como
   datos autenticados.
@@ -27,8 +29,9 @@ ejecutable antes de disponer de un proyecto Supabase o de Docker local.
 - La futura activación requiere únicamente claves publicables y aplicar las migraciones.
 - Una actualización de `@supabase/ssr` exige revisar cookies, proxy y callback antes de
   cambiar la versión fijada.
-- Hito 2 no se considera cerrado hasta ejecutar pgTAP y probar dos sesiones reales en web
-  y móvil.
+- Hito 2 no se considera cerrado hasta probar dos sesiones reales y completar el flujo
+  autenticado nativo en móvil. pgTAP también se ejecuta contra el proyecto remoto para no
+  depender de Docker local.
 
 ## Reversión
 
