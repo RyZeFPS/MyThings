@@ -1,0 +1,27 @@
+# Dependencies and build outputs
+node_modules/
+.turbo/
+.next/
+.expo/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local tooling
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Environment and Supabase runtime state
+.env
+.env.*
+!.env.example
+supabase/.branches/
+supabase/.temp/
+
+# Codex scratch and generated delivery folders
+outputs/
+work/

@@ -1,0 +1,20 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+preferWorkspacePackages: true
+
+onlyBuiltDependencies:
+  - "@swc/core"
+  - "esbuild"
+  - "sharp"
+  - "supabase"
+
+minimumReleaseAgeExclude:
+  - "@eslint/eslintrc@3.3.6"
+  - "@eslint/js@9.39.5"
+  - eslint@9.39.5
+
+allowBuilds:
+  sharp: true
+  unrs-resolver: true

@@ -1,0 +1,63 @@
+import { PERSONAL_SPACE_ID } from "@mythings/domain";
+
+import type { Activity } from "@mythings/domain";
+
+export const demoActivities: readonly Activity[] = [
+  {
+    id: "activity-canon-loan",
+    spaceId: PERSONAL_SPACE_ID,
+    type: "loan_started",
+    title: "Préstamo confirmado",
+    description: "Marta confirmó que tiene la cámara hasta el 20 de julio.",
+    occurredAt: "2026-07-05T10:05:00.000Z",
+    itemId: "item-canon-eos-r6",
+    itemName: "Canon EOS R6",
+    personName: "Marta",
+    tone: "neutral",
+  },
+  {
+    id: "activity-playstation-transfer",
+    spaceId: PERSONAL_SPACE_ID,
+    type: "transfer_completed",
+    title: "Transferencia completada",
+    description: "El pasaporte se transfirió y ya no forma parte de tu bóveda.",
+    occurredAt: "2026-07-03T18:20:00.000Z",
+    itemName: "PlayStation 5",
+    personName: "Sergio",
+    tone: "positive",
+  },
+  {
+    id: "activity-macbook-warranty",
+    spaceId: PERSONAL_SPACE_ID,
+    type: "warranty_expiring",
+    title: "Garantía revisada",
+    description: "La factura y la cobertura siguen guardadas en privado.",
+    occurredAt: "2026-07-02T09:15:00.000Z",
+    itemId: "item-macbook-pro",
+    itemName: 'MacBook Pro 14"',
+    tone: "neutral",
+  },
+  {
+    id: "activity-lamp-created",
+    spaceId: PERSONAL_SPACE_ID,
+    type: "item_created",
+    title: "Objeto añadido",
+    description: "Se añadió manualmente a la categoría Hogar.",
+    occurredAt: "2026-06-29T19:40:00.000Z",
+    itemId: "item-personal-016",
+    itemName: "Lámpara de mesa 1",
+    tone: "positive",
+  },
+  {
+    id: "activity-lens-due",
+    spaceId: PERSONAL_SPACE_ID,
+    type: "loan_due",
+    title: "Devolución próxima",
+    description: "El préstamo termina el 15 de julio.",
+    occurredAt: "2026-06-28T08:00:00.000Z",
+    itemId: "item-sony-lens",
+    itemName: "Objetivo Sony FE 24–70 mm",
+    personName: "Diego",
+    tone: "attention",
+  },
+];

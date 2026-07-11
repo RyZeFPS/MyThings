@@ -1,0 +1,2 @@
+-- Hito 0 deliberately creates no product tables.
+-- Typed demonstration data lives in packages/demo-data and never enters production paths.

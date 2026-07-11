@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Mis cosas · Demo",
+    "slug": "mis-cosas-demo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "mis-cosas-demo",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "edgeToEdgeEnabled": true
+    }
+  }
+}
