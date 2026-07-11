@@ -12,6 +12,8 @@ interface SwitcherSpace {
   readonly name: string;
 }
 
+const CREATE_BUSINESS_SPACE_VALUE = "__create_business_space__";
+
 export function SpaceSwitcher({
   compact = false,
   activeSpaceId,
@@ -33,6 +35,11 @@ export function SpaceSwitcher({
   const activeSpace = spaces?.find((space) => space.id === activeSpaceId) ?? spaces?.[0];
 
   function handleChange(value: string) {
+    if (value === CREATE_BUSINESS_SPACE_VALUE) {
+      router.push("/app/spaces/new");
+      return;
+    }
+
     if (!usesRealSpaces) {
       router.push(value === "business" ? "/business" : "/app");
       return;
@@ -68,11 +75,15 @@ export function SpaceSwitcher({
         }
       >
         {usesRealSpaces ? (
-          spaces.map((space) => (
-            <option key={space.id} value={space.id}>
-              {space.name}
-            </option>
-          ))
+          <>
+            {spaces.map((space) => (
+              <option key={space.id} value={space.id}>
+                {space.name}
+              </option>
+            ))}
+            <option disabled>────────────</option>
+            <option value={CREATE_BUSINESS_SPACE_VALUE}>+ Crear empresa</option>
+          </>
         ) : (
           <>
             <option value="personal">Espacio de Alex</option>
