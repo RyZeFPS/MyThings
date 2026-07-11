@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import { LogOut, Plus, Search } from "lucide-react";
 
 import { DemoBadge } from "@mythings/ui-web";
 
 import { SpaceSwitcher } from "./space-switcher";
+import { signOut } from "../../app/actions/account";
+import type { AccountContext } from "@/lib/supabase/account";
 
 const navigation = [
   { href: "/app", label: "Inicio" },
@@ -12,7 +14,7 @@ const navigation = [
   { href: "/app/discover", label: "Descubrir" },
 ] as const;
 
-export function PersonalHeader() {
+export function PersonalHeader({ account }: { readonly account: AccountContext | null }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/90 backdrop-blur-xl">
       <div className="mx-auto flex min-h-20 max-w-[1440px] items-center gap-5 px-4 sm:px-6 lg:px-10">
@@ -58,8 +60,12 @@ export function PersonalHeader() {
         </form>
 
         <div className="hidden items-center gap-2 md:flex">
-          <DemoBadge />
-          <SpaceSwitcher mode="personal" />
+          {account === null ? <DemoBadge /> : null}
+          <SpaceSwitcher
+            activeSpaceId={account?.activeSpaceId}
+            mode="personal"
+            spaces={account?.spaces}
+          />
         </div>
 
         <Link
@@ -72,11 +78,25 @@ export function PersonalHeader() {
         </Link>
 
         <div
-          aria-label="Perfil de Alex"
+          aria-label={
+            account === null ? "Perfil de Alex" : `Perfil de ${account.displayName}`
+          }
           className="hidden size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-white sm:grid"
         >
-          AG
+          {account?.initials ?? "AG"}
         </div>
+        {account === null ? null : (
+          <form action={signOut}>
+            <button
+              aria-label="Cerrar sesión"
+              className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-white hover:text-ink"
+              title="Cerrar sesión"
+              type="submit"
+            >
+              <LogOut aria-hidden className="size-4" />
+            </button>
+          </form>
+        )}
       </div>
 
       <nav
