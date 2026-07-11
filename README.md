@@ -1785,17 +1785,17 @@ instalar.
 
 ## 23. Estado de implementación
 
-| Hito                         | Estado    | Notas                                                                                                                                                                                      |
-| ---------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0. Fundaciones               | En cierre | Monorepo, scripts, CI, Supabase local y ADR implementados. `pnpm check` pasa; falta ejecutar pgTAP con Docker y validar una sesión nativa.                                                 |
-| 1. Design system y prototipo | En cierre | Web y móvil comparten tokens, seed, navegación, alta, persistencia local, detalle, selector y modo empresa. E2E web y revisión visual pasan; falta smoke en dispositivo o emulador nativo. |
-| 2. Auth y espacios           | Pendiente |                                                                                                                                                                                            |
-| 3. Objeto vertical           | Pendiente |                                                                                                                                                                                            |
-| 4. Privacidad y publicación  | Pendiente |                                                                                                                                                                                            |
-| 5. Préstamo y transferencia  | Pendiente |                                                                                                                                                                                            |
-| 6. Confianza y robo          | Pendiente |                                                                                                                                                                                            |
-| 7. Empresa                   | Pendiente |                                                                                                                                                                                            |
-| 8. Beta y endurecimiento     | Pendiente |                                                                                                                                                                                            |
+| Hito                         | Estado    | Notas                                                                                                                                                                                                                                                  |
+| ---------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0. Fundaciones               | En cierre | Monorepo, scripts, CI, Supabase local y ADR implementados. `pnpm check` pasa; falta ejecutar pgTAP con Docker y validar una sesión nativa.                                                                                                             |
+| 1. Design system y prototipo | En cierre | Web y móvil comparten tokens, seed, navegación, alta, persistencia local, detalle, selector y modo empresa. E2E web y revisión visual pasan; falta smoke en dispositivo o emulador nativo.                                                             |
+| 2. Auth y espacios           | En curso  | Proyecto remoto conectado; migraciones, 19 pruebas pgTAP, RLS, Storage privado, tipos generados, clientes de sesión web/móvil y acceso por enlace mágico implementados. Falta sustituir el selector demo por datos reales y validar una sesión nativa. |
+| 3. Objeto vertical           | Pendiente |                                                                                                                                                                                                                                                        |
+| 4. Privacidad y publicación  | Pendiente |                                                                                                                                                                                                                                                        |
+| 5. Préstamo y transferencia  | Pendiente |                                                                                                                                                                                                                                                        |
+| 6. Confianza y robo          | Pendiente |                                                                                                                                                                                                                                                        |
+| 7. Empresa                   | Pendiente |                                                                                                                                                                                                                                                        |
+| 8. Beta y endurecimiento     | Pendiente |                                                                                                                                                                                                                                                        |
 
 ### Verificación del 11 de julio de 2026
 
@@ -1808,6 +1808,10 @@ instalar.
   porque este equipo no dispone de Docker Desktop ni del daemon `docker_engine`.
 - El export de Expo web es correcto. La ejecución Android/iOS queda pendiente de un
   emulador o dispositivo; iOS requiere además un host macOS para el simulador nativo.
+- Hito 2 incorpora una migración versionada y 19 comprobaciones pgTAP de aislamiento,
+  roles y Storage. Las migraciones y pruebas se han ejecutado contra el proyecto remoto
+  `MyThings`; los clientes usan una clave publicable y conservan el fallback explícito a
+  la demo.
 
 ## 24. Primera tarea para Codex
 

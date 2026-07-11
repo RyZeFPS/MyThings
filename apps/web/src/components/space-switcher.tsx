@@ -2,19 +2,53 @@
 
 import { useRouter } from "next/navigation";
 import { Building2, ChevronsUpDown } from "lucide-react";
-import { useId } from "react";
+import { useId, useState, useTransition } from "react";
+
+import { changeActiveSpace } from "../../app/actions/account";
+
+interface SwitcherSpace {
+  readonly id: string;
+  readonly kind: string;
+  readonly name: string;
+}
 
 export function SpaceSwitcher({
   compact = false,
+  activeSpaceId,
   mode,
+  spaces,
   variant = "default",
 }: {
+  readonly activeSpaceId?: string | null | undefined;
   readonly compact?: boolean;
   readonly mode: "personal" | "business";
+  readonly spaces?: readonly SwitcherSpace[] | undefined;
   readonly variant?: "default" | "business";
 }) {
   const router = useRouter();
   const controlId = useId();
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+  const usesRealSpaces = spaces !== undefined;
+  const activeSpace = spaces?.find((space) => space.id === activeSpaceId) ?? spaces?.[0];
+
+  function handleChange(value: string) {
+    if (!usesRealSpaces) {
+      router.push(value === "business" ? "/business" : "/app");
+      return;
+    }
+
+    setError(null);
+    startTransition(async () => {
+      try {
+        const destination = await changeActiveSpace(value);
+        router.push(destination);
+        router.refresh();
+      } catch {
+        setError("No se pudo cambiar de espacio.");
+      }
+    });
+  }
 
   const select = (
     <>
@@ -24,18 +58,27 @@ export function SpaceSwitcher({
       <select
         id={controlId}
         aria-label="Cambiar de espacio"
-        value={mode}
-        onChange={(event) =>
-          router.push(event.target.value === "business" ? "/business" : "/app")
-        }
+        disabled={pending}
+        value={usesRealSpaces ? activeSpace?.id : mode}
+        onChange={(event) => handleChange(event.target.value)}
         className={
           variant === "business"
             ? "absolute inset-0 size-full cursor-pointer opacity-0"
             : "ml-2 min-h-10 max-w-44 rounded-control border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
         }
       >
-        <option value="personal">Espacio de Alex</option>
-        <option value="business">Norte Studio</option>
+        {usesRealSpaces ? (
+          spaces.map((space) => (
+            <option key={space.id} value={space.id}>
+              {space.name}
+            </option>
+          ))
+        ) : (
+          <>
+            <option value="personal">Espacio de Alex</option>
+            <option value="business">Norte Studio</option>
+          </>
+        )}
       </select>
     </>
   );
@@ -59,10 +102,13 @@ export function SpaceSwitcher({
               Espacio activo
             </span>
           )}
-          <span className="block truncate text-sm font-bold text-ink">Norte Studio</span>
+          <span className="block truncate text-sm font-bold text-ink">
+            {activeSpace?.name ?? "Norte Studio"}
+          </span>
         </span>
         <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted" />
         {select}
+        {error === null ? null : <span className="sr-only">{error}</span>}
       </div>
     );
   }

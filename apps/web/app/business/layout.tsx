@@ -4,10 +4,17 @@ import { Boxes, ChevronLeft, Clock3, ShieldCheck } from "lucide-react";
 import { DemoBadge } from "@mythings/ui-web";
 
 import { SpaceSwitcher } from "@/components/space-switcher";
+import { getCurrentAccountContext } from "@/lib/supabase/account";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { redirect } from "next/navigation";
+import { signOut } from "../actions/account";
 
-export default function BusinessLayout({
+export default async function BusinessLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const account = await getCurrentAccountContext();
+  if (isSupabaseConfigured() && account === null) redirect("/login");
+
   return (
     <div className="min-h-screen bg-canvas text-ink lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-line bg-[#F9FAFB] px-4 py-5 lg:flex">
@@ -24,7 +31,12 @@ export default function BusinessLayout({
         </div>
 
         <div className="mt-7">
-          <SpaceSwitcher mode="business" variant="business" />
+          <SpaceSwitcher
+            activeSpaceId={account?.activeSpaceId}
+            mode="business"
+            spaces={account?.spaces}
+            variant="business"
+          />
         </div>
 
         <div className="mt-8">
@@ -60,11 +72,16 @@ export default function BusinessLayout({
         <div className="mt-auto pt-8">
           <div className="flex items-center gap-3 border-t border-line px-1 pt-5">
             <div className="grid size-9 place-items-center rounded-full bg-ink text-xs font-bold text-white">
-              AG
+              {account?.initials ?? "AG"}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold">Alex García</p>
-              <p className="text-xs font-medium text-muted">Owner</p>
+              <p className="truncate text-sm font-bold">
+                {account?.displayName ?? "Alex García"}
+              </p>
+              <p className="text-xs font-medium capitalize text-muted">
+                {account?.spaces.find((space) => space.id === account.activeSpaceId)
+                  ?.role ?? "Owner"}
+              </p>
             </div>
           </div>
           <Link
@@ -74,7 +91,18 @@ export default function BusinessLayout({
             <ChevronLeft aria-hidden className="size-4" /> Espacio personal
           </Link>
           <div className="mt-3 flex items-center justify-between gap-2 px-1">
-            <DemoBadge />
+            {account === null ? (
+              <DemoBadge />
+            ) : (
+              <form action={signOut}>
+                <button
+                  className="text-xs font-bold text-muted hover:text-ink"
+                  type="submit"
+                >
+                  Cerrar sesión
+                </button>
+              </form>
+            )}
             <ShieldCheck aria-label="Entorno privado" className="size-4 text-success" />
           </div>
         </div>
@@ -89,7 +117,13 @@ export default function BusinessLayout({
             MyThings<span className="text-brand">.</span>
           </Link>
           <div className="ml-auto w-48 max-w-[58vw]">
-            <SpaceSwitcher compact mode="business" variant="business" />
+            <SpaceSwitcher
+              activeSpaceId={account?.activeSpaceId}
+              compact
+              mode="business"
+              spaces={account?.spaces}
+              variant="business"
+            />
           </div>
         </header>
         <header className="hidden min-h-16 items-center justify-between border-b border-line bg-white px-8 lg:flex">
