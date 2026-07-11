@@ -23,7 +23,7 @@ export default function BusinessPage() {
   ).length;
 
   return (
-    <main className="p-4 sm:p-8 lg:p-10">
+    <main className="mx-auto max-w-[1480px] p-4 sm:p-8 lg:p-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-brand">

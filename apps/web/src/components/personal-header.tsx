@@ -42,7 +42,7 @@ export function PersonalHeader() {
         <form
           action="/app/things"
           role="search"
-          className="relative ml-auto hidden xl:block"
+          className="relative ml-auto hidden 2xl:block"
         >
           <Search
             aria-hidden
