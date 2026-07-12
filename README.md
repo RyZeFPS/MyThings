@@ -761,7 +761,7 @@ mutaciones en repositorios o servicios de dominio.
 | Biometría               | expo-local-authentication    | Face ID, Touch ID y biometría Android                                                                         |
 | Almacenamiento de clave | expo-secure-store            | Claves y secretos pequeños del dispositivo                                                                    |
 | Gestos                  | react-native-gesture-handler | Interacción nativa                                                                                            |
-| Animación móvil         | react-native-reanimated      | Transiciones y gestos fluidos                                                                                 |
+| Animación móvil         | Animated nativo / Reanimated | Usar Animated para efectos simples; incorporar Reanimated solo cuando un gesto lo justifique                  |
 | Bottom sheets           | @gorhom/bottom-sheet         | Flujos móviles contextuales                                                                                   |
 | Listas grandes          | @shopify/flash-list          | Bóveda con muchos objetos                                                                                     |
 | Estado servidor         | TanStack Query               | Misma estrategia conceptual en web y móvil                                                                    |
@@ -1814,10 +1814,18 @@ instalar.
   la demo.
 - La web permite registro, acceso con contraseña, recuperación PKCE y magic link
   alternativo. También permite crear espacios empresariales mediante el RPC autorizado y
-  cambiar entre los espacios reales de la cuenta. La suite contiene 37 pruebas unitarias.
+  cambiar entre los espacios reales de la cuenta. La suite contiene 47 pruebas unitarias.
 - Expo comparte la cuenta real, protege sus rutas, persiste la sesión, procesa deep links
   de confirmación/recuperación y permite crear o cambiar espacios. La configuración y la
   prueba manual están documentadas en `docs/mobile-auth.md`.
+- La pasada de rendimiento y acabado reduce el bundle web de Expo de 4.622.508 a 2.013.023
+  bytes (−56,45 %) mediante imports directos de iconos y evitando cargar un runtime de
+  animación para efectos que resuelve `Animated`. Las fuentes incluidas bajan de unos
+  662,5 a 378,4 KiB (−43 %) y las listas de la bóveda evitan renderizados repetidos.
+- La cabecera web, la navegación inferior móvil y las tarjetas de patrimonio incorporan
+  estados activos, feedback de interacción y movimiento respetuoso con
+  `prefers-reduced-motion`. La gráfica móvil comparte los periodos 1M/6M/1A y la
+  interacción por puntos de la versión web.
 
 ## 24. Primera tarea para Codex
 

@@ -1,5 +1,5 @@
 import { demoActivities } from "@mythings/demo-data";
-import { colors, radii, spacing, typography } from "@mythings/design-tokens";
+import { colors, radii, spacing } from "@mythings/design-tokens";
 import {
   calculatePortfolioSummary,
   formatMoney,
@@ -15,17 +15,17 @@ import {
   AppSectionHeader,
   AppText,
   DemoLabel,
-  Metric,
 } from "@mythings/ui-mobile";
 import { useRouter } from "expo-router";
-import { ArrowUpRight, ChevronRight, Clock3, ShieldCheck } from "lucide-react-native";
+import ChevronRight from "lucide-react-native/icons/chevron-right";
+import Clock3 from "lucide-react-native/icons/clock-3";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { ItemGlyph } from "../../src/components/item-glyph";
+import { PortfolioOverviewCard } from "../../src/components/portfolio-overview-card";
 import { categoryPalette, formatShortDate } from "../../src/lib/mobile-view-model";
 import { useDemoInventory } from "../../src/state/demo-inventory";
-
-const sparkBars = [18, 24, 22, 31, 28, 38, 42, 39, 48, 44, 53, 58] as const;
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -82,53 +82,13 @@ export default function HomeScreen() {
 
       <DemoLabel />
 
-      <AppCard style={styles.heroCard} tone="brand">
-        <View style={styles.heroTopline}>
-          <AppText tone="inverse" variant="small">
-            Valor estimado de tus cosas
-          </AppText>
-          <View style={styles.privateBadge}>
-            <ShieldCheck color={colors.surface} size={14} strokeWidth={2} />
-            <AppText tone="inverse" variant="caption">
-              Solo tú
-            </AppText>
-          </View>
-        </View>
-        <AppText style={styles.totalValue} tone="inverse" variant="display">
-          {formatMoney(summary.totalValueMinor, summary.currency)}
-        </AppText>
-        <View style={styles.trendRow}>
-          <ArrowUpRight color="#D1FADF" size={17} strokeWidth={2} />
-          <AppText style={styles.trendCopy} tone="inverse" variant="caption">
-            Resumen orientativo a partir de valores manuales
-          </AppText>
-        </View>
-        <View
-          accessibilityLabel="Evolución visual de los valores de demostración"
-          style={styles.sparkline}
-        >
-          {sparkBars.map((height, index) => (
-            <View
-              key={`${height}-${index}`}
-              style={[
-                styles.sparkBar,
-                {
-                  height,
-                  opacity: 0.35 + index * 0.045,
-                },
-              ]}
-            />
-          ))}
-        </View>
-      </AppCard>
-
-      <View accessibilityLabel="Resumen de tu bóveda" style={styles.metricsRow}>
-        <Metric label="objetos" value={String(summary.itemCount)} />
-        <View style={styles.metricDivider} />
-        <Metric label="garantías" value={String(summary.activeWarrantyCount)} />
-        <View style={styles.metricDivider} />
-        <Metric label="préstamos" value={String(summary.activeLoanCount)} />
-      </View>
+      <PortfolioOverviewCard
+        activeLoanCount={summary.activeLoanCount}
+        activeWarrantyCount={summary.activeWarrantyCount}
+        currency={summary.currency}
+        itemCount={summary.itemCount}
+        totalValueMinor={summary.totalValueMinor}
+      />
 
       <AppCard style={styles.dormantCard} tone="warm">
         <View style={styles.dormantIcon}>
@@ -328,62 +288,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
-  },
-  heroCard: {
-    borderColor: "#4277F5",
-    gap: spacing[3],
-    minHeight: 268,
-    overflow: "hidden",
-  },
-  heroTopline: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  privateBadge: {
-    alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.14)",
-    borderRadius: radii.pill,
-    flexDirection: "row",
-    gap: spacing[1],
-    paddingHorizontal: spacing[3],
-    paddingVertical: spacing[2],
-  },
-  totalValue: {
-    fontVariant: typography.numericFontVariant,
-    marginTop: spacing[2],
-  },
-  trendRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: spacing[2],
-  },
-  trendCopy: {
-    flex: 1,
-    opacity: 0.86,
-  },
-  sparkline: {
-    alignItems: "flex-end",
-    flexDirection: "row",
-    gap: spacing[2],
-    height: 64,
-    marginTop: "auto",
-  },
-  sparkBar: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    flex: 1,
-    minWidth: 4,
-  },
-  metricsRow: {
-    flexDirection: "row",
-    gap: spacing[3],
-    paddingHorizontal: spacing[1],
-  },
-  metricDivider: {
-    alignSelf: "stretch",
-    backgroundColor: colors.border,
-    width: StyleSheet.hairlineWidth,
   },
   dormantCard: {
     borderColor: "#FEDF89",

@@ -8,7 +8,8 @@ import {
   InlineNotice,
 } from "@mythings/ui-mobile";
 import { useRouter } from "expo-router";
-import { Building2, UsersRound } from "lucide-react-native";
+import Building2 from "lucide-react-native/icons/building-2";
+import UsersRound from "lucide-react-native/icons/users-round";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 

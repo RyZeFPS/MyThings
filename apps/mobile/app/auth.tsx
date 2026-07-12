@@ -18,7 +18,8 @@ import {
 } from "@mythings/ui-mobile";
 import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
-import { LockKeyhole, Mail } from "lucide-react-native";
+import LockKeyhole from "lucide-react-native/icons/lock-keyhole";
+import Mail from "lucide-react-native/icons/mail";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 

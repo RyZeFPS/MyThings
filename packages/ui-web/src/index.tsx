@@ -17,15 +17,17 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 const buttonStyles = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 text-sm font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 text-sm font-semibold outline-none transition-[background-color,border-color,color,box-shadow,transform] duration-[var(--motion-brief)] ease-[var(--motion-easing-standard)] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:transform-none",
   {
     variants: {
       variant: {
-        primary: "bg-brand text-white hover:bg-blue-700 active:translate-y-px",
+        primary:
+          "bg-brand text-white shadow-sm hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_7px_18px_rgb(21_94_239_/_22%)]",
         secondary:
-          "border border-line bg-white text-ink hover:border-brand/40 hover:bg-brand-soft",
+          "border border-line bg-white text-ink hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand-soft hover:shadow-sm",
         quiet: "text-ink hover:bg-black/[0.04]",
-        danger: "bg-danger text-white hover:bg-red-700",
+        danger:
+          "bg-danger text-white shadow-sm hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-md",
       },
       size: {
         default: "min-h-11",
@@ -100,7 +102,7 @@ export const TextField = forwardRef<HTMLInputElement, FieldProps>(function TextF
         aria-describedby={describedBy}
         aria-invalid={Boolean(error)}
         className={cn(
-          "min-h-12 rounded-control border border-line bg-white px-3.5 text-base font-normal text-ink outline-none placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/15",
+          "min-h-12 rounded-control border border-line bg-white px-3.5 text-base font-normal text-ink outline-none transition-[border-color,box-shadow] duration-[var(--motion-brief)] placeholder:text-muted/70 hover:border-black/20 focus:border-brand focus:ring-2 focus:ring-brand/15",
           error && "border-danger focus:border-danger focus:ring-danger/15",
           className,
         )}
@@ -136,7 +138,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
           id={controlId}
           aria-invalid={Boolean(error)}
           className={cn(
-            "min-h-12 rounded-control border border-line bg-white px-3.5 text-base font-normal text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15",
+            "min-h-12 rounded-control border border-line bg-white px-3.5 text-base font-normal text-ink outline-none transition-[border-color,box-shadow] duration-[var(--motion-brief)] hover:border-black/20 focus:border-brand focus:ring-2 focus:ring-brand/15",
             error && "border-danger",
             className,
           )}
@@ -187,9 +189,11 @@ export function ObjectCover({
         className,
       )}
     >
-      <span className="absolute -right-4 -top-5 size-20 rounded-full border border-current/15" />
-      <span className="absolute -bottom-7 -left-5 size-24 rounded-full border border-current/10" />
-      <span className="relative tracking-[-0.04em]">{initials}</span>
+      <span className="absolute -right-4 -top-5 size-20 rounded-full border border-current/15 transition-transform duration-300 ease-[var(--motion-easing-standard)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
+      <span className="absolute -bottom-7 -left-5 size-24 rounded-full border border-current/10 transition-transform duration-300 ease-[var(--motion-easing-standard)] group-hover:-translate-x-1 group-hover:translate-y-1 group-hover:scale-110" />
+      <span className="relative tracking-[-0.04em] transition-transform duration-300 group-hover:scale-105">
+        {initials}
+      </span>
     </div>
   );
 }

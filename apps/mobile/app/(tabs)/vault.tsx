@@ -9,8 +9,14 @@ import {
   EmptyState,
 } from "@mythings/ui-mobile";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
-import { FlatList, ScrollView, StyleSheet, View } from "react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ListRenderItem,
+} from "react-native";
 
 import { ItemRow } from "../../src/components/item-row";
 import { PageHeading } from "../../src/components/page-heading";
@@ -20,6 +26,8 @@ import {
   type VaultSegment,
 } from "../../src/lib/mobile-view-model";
 import { useDemoInventory } from "../../src/state/demo-inventory";
+
+import type { Item } from "@mythings/domain";
 
 const toSegment = (value: unknown): VaultSegment => {
   const normalized = Array.isArray(value) ? value[0] : value;
@@ -52,6 +60,16 @@ export default function VaultScreen() {
   const filteredItems = useMemo(
     () => getVaultItems(items, query, segment),
     [items, query, segment],
+  );
+  const openItem = useCallback(
+    (itemId: string) => {
+      router.push({ pathname: "/item/[id]", params: { id: itemId } });
+    },
+    [router],
+  );
+  const renderItem = useCallback<ListRenderItem<Item>>(
+    ({ item }) => <ItemRow item={item} onPress={openItem} />,
+    [openItem],
   );
   const clearFilters = () => {
     setQuery("");
@@ -108,7 +126,7 @@ export default function VaultScreen() {
       </View>
 
       <FlatList
-        ItemSeparatorComponent={() => <AppDivider inset={76} />}
+        ItemSeparatorComponent={VaultItemSeparator}
         contentContainerStyle={
           filteredItems.length === 0 ? styles.emptyList : styles.listContent
         }
@@ -127,19 +145,16 @@ export default function VaultScreen() {
             title="No hay coincidencias"
           />
         }
-        renderItem={({ item }) => (
-          <ItemRow
-            item={item}
-            onPress={() =>
-              router.push({ pathname: "/item/[id]", params: { id: item.id } })
-            }
-          />
-        )}
+        renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         style={styles.list}
       />
     </AppScreen>
   );
+}
+
+function VaultItemSeparator() {
+  return <AppDivider inset={76} />;
 }
 
 const styles = StyleSheet.create({

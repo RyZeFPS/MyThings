@@ -1,136 +1,98 @@
 import Link from "next/link";
-import { Building2, LogOut, Plus, Search } from "lucide-react";
+import { LogOut, Plus, Search } from "lucide-react";
 
 import { DemoBadge } from "@mythings/ui-web";
 
+import { PersonalNavigation } from "./personal-navigation";
 import { SpaceSwitcher } from "./space-switcher";
 import { signOut } from "../../app/actions/account";
 import type { AccountContext } from "@/lib/supabase/account";
 
-const navigation = [
-  { href: "/app", label: "Inicio" },
-  { href: "/app/things", label: "Mis cosas" },
-  { href: "/app/shared", label: "Compartido" },
-  { href: "/app/discover", label: "Descubrir" },
-] as const;
-
 export function PersonalHeader({ account }: { readonly account: AccountContext | null }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/90 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-20 max-w-[1440px] items-center gap-5 px-4 sm:px-6 lg:px-10">
+    <header className="sticky top-0 z-40 border-b border-line bg-white shadow-[0_1px_8px_rgb(16_24_40_/_0.04)]">
+      <div className="mx-auto flex min-h-[4.5rem] max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-10">
         <Link
           href="/app"
-          className="shrink-0 text-xl font-bold tracking-[-0.04em] text-ink"
+          className="group shrink-0 rounded-control py-2 text-xl font-bold tracking-[-0.04em] text-ink outline-none transition-colors duration-200 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/30"
         >
-          MyThings<span className="text-brand">.</span>
+          MyThings
+          <span className="inline-block text-brand transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:scale-110">
+            .
+          </span>
           <span className="sr-only"> nombre provisional</span>
         </Link>
 
-        <nav
-          aria-label="Navegación principal"
-          className="hidden items-center gap-1 lg:flex"
-        >
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-control px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <PersonalNavigation canCreateBusiness={account !== null} variant="desktop" />
 
-        <form
-          action="/app/things"
-          role="search"
-          className="relative ml-auto hidden 2xl:block"
-        >
-          <Search
-            aria-hidden
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
-          />
-          <input
-            type="search"
-            name="q"
-            aria-label="Buscar entre tus cosas"
-            placeholder="Buscar entre tus cosas"
-            className="min-h-10 w-64 rounded-control border border-line bg-white pl-9 pr-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-          />
-        </form>
+        <div className="ml-auto flex min-w-0 items-center gap-2 lg:gap-3">
+          <form
+            action="/app/things"
+            role="search"
+            className="group relative hidden w-[clamp(12rem,16vw,16rem)] 2xl:block"
+          >
+            <Search
+              aria-hidden
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted transition-[color,transform] duration-200 group-focus-within:scale-105 group-focus-within:text-brand"
+            />
+            <input
+              type="search"
+              name="q"
+              aria-label="Buscar entre tus cosas"
+              placeholder="Buscar entre tus cosas"
+              className="min-h-11 w-full rounded-control border border-line bg-canvas/60 pl-9 pr-3 text-sm text-ink outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted/75 hover:border-brand/25 hover:bg-white focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15"
+            />
+          </form>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <DemoBadge />
-          <SpaceSwitcher
-            activeSpaceId={account?.activeSpaceId}
-            mode="personal"
-            spaces={account?.spaces}
-          />
+          <span className="hidden shrink-0 xl:inline-flex">
+            <DemoBadge />
+          </span>
+
+          <div className="hidden min-w-0 lg:block">
+            <SpaceSwitcher
+              activeSpaceId={account?.activeSpaceId}
+              mode="personal"
+              spaces={account?.spaces}
+            />
+          </div>
+
+          <Link
+            href="/app/things/new"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-control bg-brand px-3.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgb(21_94_239_/_0.18)] outline-none transition-[background-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_7px_18px_rgb(21_94_239_/_0.24)] active:translate-y-0 active:shadow-sm focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:px-4"
+          >
+            <Plus
+              aria-hidden
+              className="size-4 transition-transform duration-200 ease-out group-hover:scale-110"
+            />
+            <span className="hidden sm:inline">Añadir objeto</span>
+            <span className="sm:hidden">Añadir</span>
+          </Link>
+
+          <div
+            aria-label={
+              account === null ? "Perfil de Alex" : `Perfil de ${account.displayName}`
+            }
+            role="img"
+            className="hidden size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-white shadow-sm ring-2 ring-white sm:grid"
+          >
+            {account?.initials ?? "AG"}
+          </div>
           {account === null ? null : (
-            <Link
-              className="grid size-10 place-items-center rounded-control text-muted transition hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
-              href="/app/spaces/new"
-              title="Crear espacio empresarial"
-            >
-              <Building2 aria-hidden className="size-4" />
-              <span className="sr-only">Crear espacio empresarial</span>
-            </Link>
+            <form action={signOut}>
+              <button
+                aria-label="Cerrar sesión"
+                className="grid size-10 place-items-center rounded-full text-muted outline-none transition-[color,background-color,transform] duration-200 ease-out hover:bg-canvas hover:text-ink active:scale-95 focus-visible:ring-2 focus-visible:ring-brand/30"
+                title="Cerrar sesión"
+                type="submit"
+              >
+                <LogOut aria-hidden className="size-4" />
+              </button>
+            </form>
           )}
         </div>
-
-        <Link
-          href="/app/things/new"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-control bg-brand px-4 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >
-          <Plus aria-hidden className="size-4" />
-          <span className="hidden sm:inline">Añadir objeto</span>
-          <span className="sm:hidden">Añadir</span>
-        </Link>
-
-        <div
-          aria-label={
-            account === null ? "Perfil de Alex" : `Perfil de ${account.displayName}`
-          }
-          className="hidden size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-white sm:grid"
-        >
-          {account?.initials ?? "AG"}
-        </div>
-        {account === null ? null : (
-          <form action={signOut}>
-            <button
-              aria-label="Cerrar sesión"
-              className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-white hover:text-ink"
-              title="Cerrar sesión"
-              type="submit"
-            >
-              <LogOut aria-hidden className="size-4" />
-            </button>
-          </form>
-        )}
       </div>
 
-      <nav
-        aria-label="Navegación principal móvil"
-        className="flex gap-1 overflow-x-auto border-t border-line/70 px-4 py-2 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
-      >
-        {navigation.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="shrink-0 rounded-control px-3 py-2 text-sm font-semibold text-muted hover:bg-white hover:text-ink"
-          >
-            {item.label}
-          </Link>
-        ))}
-        {account === null ? null : (
-          <Link
-            className="shrink-0 rounded-control px-3 py-2 text-sm font-semibold text-brand hover:bg-white"
-            href="/app/spaces/new"
-          >
-            Crear empresa
-          </Link>
-        )}
-      </nav>
+      <PersonalNavigation canCreateBusiness={account !== null} variant="mobile" />
     </header>
   );
 }

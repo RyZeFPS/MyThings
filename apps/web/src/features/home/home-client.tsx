@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
 import {
   ArrowRight,
   CalendarClock,
@@ -23,6 +24,11 @@ import { useLocalItems } from "@/data/local-items";
 import { PortfolioOverview } from "./portfolio-overview";
 import { RecentItemsCarousel } from "./recent-items-carousel";
 
+const shortDateFormatter = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "short",
+});
+
 const categoryCopy: Record<
   ItemCategory,
   { readonly eyebrow: string; readonly gradient: string }
@@ -40,16 +46,21 @@ const categoryCopy: Record<
 
 export function HomeClient() {
   const { localItems } = useLocalItems();
-  const items = [...localItems, ...demoItems];
-  const summary = calculatePortfolioSummary(items, PERSONAL_SPACE_ID);
-  const recentItems = [...items]
-    .filter((item) => item.status !== "archived" && item.status !== "transferred")
-    .sort((left, right) => right.createdAt.localeCompare(left.createdAt))
-    .slice(0, 6);
+  const { recentItems, summary } = useMemo(() => {
+    const items = [...localItems, ...demoItems];
+
+    return {
+      recentItems: [...items]
+        .filter((item) => item.status !== "archived" && item.status !== "transferred")
+        .sort((left, right) => right.createdAt.localeCompare(left.createdAt))
+        .slice(0, 6),
+      summary: calculatePortfolioSummary(items, PERSONAL_SPACE_ID),
+    };
+  }, [localItems]);
 
   return (
     <main className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="ui-enter flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <DemoBadge />
@@ -66,9 +77,13 @@ export function HomeClient() {
         </div>
         <Link
           href="/app/things"
-          className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-sm font-semibold text-brand hover:bg-brand-soft"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-sm font-semibold text-brand transition-[background-color,transform] duration-150 hover:bg-brand-soft active:scale-[0.98]"
         >
-          Abrir mi bóveda <ArrowRight aria-hidden className="size-4" />
+          Abrir mi bóveda
+          <ArrowRight
+            aria-hidden
+            className="size-4 transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
 
@@ -81,9 +96,9 @@ export function HomeClient() {
           totalValueMinor={summary.totalValueMinor}
         />
 
-        <Card className="flex flex-col justify-between bg-brand-soft p-6 sm:p-8">
+        <Card className="ui-enter ui-enter-delay-1 group flex flex-col justify-between bg-brand-soft p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-[0_14px_35px_rgb(16_24_40_/_8%)] sm:p-8">
           <div>
-            <div className="flex size-11 items-center justify-center rounded-full bg-white text-brand">
+            <div className="flex size-11 items-center justify-center rounded-full bg-white text-brand transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
               <Clock3 aria-hidden className="size-5" />
             </div>
             <p className="mt-6 text-sm font-semibold text-brand">
@@ -111,7 +126,10 @@ export function HomeClient() {
         </Card>
       </div>
 
-      <section className="mt-14" aria-labelledby="control-heading">
+      <section
+        className="ui-enter ui-enter-delay-2 mt-14"
+        aria-labelledby="control-heading"
+      >
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-brand">Sin ruido</p>
@@ -150,9 +168,12 @@ export function HomeClient() {
           ].map(({ icon: Icon, text, title }) => (
             <div
               key={title}
-              className="flex gap-4 py-6 md:px-6 md:first:pl-0 md:last:pr-0"
+              className="group flex gap-4 py-6 transition-colors duration-200 hover:bg-white/60 md:px-6 md:first:pl-0 md:last:pr-0"
             >
-              <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+              <Icon
+                aria-hidden
+                className="mt-0.5 size-5 shrink-0 text-brand transition-transform duration-200 group-hover:scale-110"
+              />
               <div>
                 <p className="font-bold text-ink">{title}</p>
                 <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
@@ -179,7 +200,7 @@ export function HomeClient() {
               <Link
                 key={entry.category}
                 href={`/app/things?category=${encodeURIComponent(entry.category)}`}
-                className={`group min-h-52 overflow-hidden rounded-collection bg-gradient-to-br ${copy.gradient} p-6 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-brand`}
+                className={`group min-h-52 overflow-hidden rounded-collection bg-gradient-to-br ${copy.gradient} p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgb(16_24_40_/_9%)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-brand`}
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
                   {copy.eyebrow}
@@ -215,8 +236,14 @@ export function HomeClient() {
         </div>
         <div className="divide-y divide-line">
           {demoActivities.slice(0, 4).map((activity) => (
-            <div key={activity.id} className="flex gap-4 py-5 first:pt-0">
-              <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-brand" />
+            <div
+              key={activity.id}
+              className="group flex gap-4 py-5 transition-colors duration-200 first:pt-0 hover:bg-white/55"
+            >
+              <span
+                aria-hidden
+                className="mt-2 size-2 shrink-0 rounded-full bg-brand transition-transform duration-200 group-hover:scale-125"
+              />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap justify-between gap-2">
                   <p className="font-bold text-ink">{activity.title}</p>
@@ -224,10 +251,7 @@ export function HomeClient() {
                     className="text-xs font-medium text-muted"
                     dateTime={activity.occurredAt}
                   >
-                    {new Intl.DateTimeFormat("es-ES", {
-                      day: "numeric",
-                      month: "short",
-                    }).format(new Date(activity.occurredAt))}
+                    {shortDateFormatter.format(new Date(activity.occurredAt))}
                   </time>
                 </div>
                 <p className="mt-1 text-sm leading-6 text-muted">

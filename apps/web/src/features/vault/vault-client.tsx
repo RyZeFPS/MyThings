@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { demoItems } from "@mythings/demo-data";
 import {
@@ -28,6 +28,7 @@ const statuses: readonly { readonly value: ItemStatus; readonly label: string }[
   { value: "loaned", label: "Prestados" },
   { value: "maintenance", label: "En mantenimiento" },
 ];
+const SEARCH_URL_DEBOUNCE_MS = 250;
 
 function isCategory(value: string | null): value is ItemCategory {
   return ITEM_CATEGORIES.some((category) => category === value);
@@ -41,7 +42,14 @@ export function VaultClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { localItems } = useLocalItems();
-  const query = searchParams.get("q") ?? "";
+  const queryParam = searchParams.get("q") ?? "";
+  const serializedSearchParams = searchParams.toString();
+  const [queryDraft, setQueryDraft] = useState(() => ({
+    source: queryParam,
+    value: queryParam,
+  }));
+  const searchUrlTimeout = useRef<number | null>(null);
+  const query = queryDraft.source === queryParam ? queryDraft.value : queryParam;
   const categoryParam = searchParams.get("category");
   const statusParam = searchParams.get("status");
   const category: ItemCategory | "all" = isCategory(categoryParam)
@@ -54,17 +62,64 @@ export function VaultClient() {
     [category, localItems, query, status],
   );
 
-  function updateFilter(key: "q" | "category" | "status", value: string) {
-    const next = new URLSearchParams(searchParams.toString());
-    if (value.length === 0 || value === "all") next.delete(key);
-    else next.set(key, value);
-    const suffix = next.toString();
-    router.replace(suffix.length > 0 ? `/app/things?${suffix}` : "/app/things", {
-      scroll: false,
-    });
+  const updateFilter = useCallback(
+    (key: "q" | "category" | "status", value: string) => {
+      if (key !== "q" && searchUrlTimeout.current !== null) {
+        window.clearTimeout(searchUrlTimeout.current);
+        searchUrlTimeout.current = null;
+      }
+
+      const next = new URLSearchParams(serializedSearchParams);
+
+      if (key !== "q") {
+        if (query.length === 0) next.delete("q");
+        else next.set("q", query);
+      }
+
+      if (value.length === 0 || value === "all") next.delete(key);
+      else next.set(key, value);
+
+      const suffix = next.toString();
+      if (suffix === serializedSearchParams) return;
+
+      router.replace(suffix.length > 0 ? `/app/things?${suffix}` : "/app/things", {
+        scroll: false,
+      });
+    },
+    [query, router, serializedSearchParams],
+  );
+
+  useEffect(() => {
+    if (searchUrlTimeout.current !== null) {
+      window.clearTimeout(searchUrlTimeout.current);
+      searchUrlTimeout.current = null;
+    }
+
+    if (query === queryParam) return;
+
+    searchUrlTimeout.current = window.setTimeout(() => {
+      searchUrlTimeout.current = null;
+      updateFilter("q", query);
+    }, SEARCH_URL_DEBOUNCE_MS);
+
+    return () => {
+      if (searchUrlTimeout.current !== null) {
+        window.clearTimeout(searchUrlTimeout.current);
+        searchUrlTimeout.current = null;
+      }
+    };
+  }, [query, queryParam, updateFilter]);
+
+  function updateQuery(value: string) {
+    setQueryDraft({ source: queryParam, value });
   }
 
   function clearFilters() {
+    if (searchUrlTimeout.current !== null) {
+      window.clearTimeout(searchUrlTimeout.current);
+      searchUrlTimeout.current = null;
+    }
+    updateQuery("");
     router.replace("/app/things", { scroll: false });
   }
 
@@ -102,7 +157,7 @@ export function VaultClient() {
           <input
             type="search"
             value={query}
-            onChange={(event) => updateFilter("q", event.target.value)}
+            onChange={(event) => updateQuery(event.target.value)}
             placeholder="Buscar por nombre, marca o modelo"
             className="min-h-12 w-full rounded-control border border-transparent bg-canvas pl-11 pr-4 text-base outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15"
           />

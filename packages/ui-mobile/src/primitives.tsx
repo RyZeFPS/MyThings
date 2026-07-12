@@ -2,6 +2,7 @@ import { colors, radii, shadows, spacing, typography } from "@mythings/design-to
 import { forwardRef, type ReactNode } from "react";
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -398,13 +399,17 @@ const styles = StyleSheet.create({
     borderRadius: radii.card,
     borderWidth: StyleSheet.hairlineWidth,
     padding: spacing[5],
-    shadowColor: shadows.surface.color,
-    shadowOffset: {
-      width: shadows.surface.offsetX,
-      height: shadows.surface.offsetY,
-    },
-    shadowOpacity: shadows.surface.opacity,
-    shadowRadius: shadows.surface.blurRadius,
+    ...(Platform.OS === "web"
+      ? { boxShadow: "0 1px 3px rgb(16 24 40 / 8%)" }
+      : {
+          shadowColor: shadows.surface.color,
+          shadowOffset: {
+            width: shadows.surface.offsetX,
+            height: shadows.surface.offsetY,
+          },
+          shadowOpacity: shadows.surface.opacity,
+          shadowRadius: shadows.surface.blurRadius,
+        }),
   },
   button: {
     alignItems: "center",

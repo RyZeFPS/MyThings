@@ -54,6 +54,64 @@ textarea {
   color: var(--color-ink);
 }
 
+@keyframes ui-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portfolio-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes portfolio-area-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ui-enter {
+  animation: ui-enter var(--motion-panel) var(--motion-easing-standard) both;
+}
+
+.ui-enter-delay-1 {
+  animation-delay: 70ms;
+}
+
+.ui-enter-delay-2 {
+  animation-delay: 140ms;
+}
+
+.portfolio-chart-line {
+  animation: portfolio-line-draw 650ms var(--motion-easing-standard) both;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.portfolio-chart-area {
+  animation: portfolio-area-enter 450ms var(--motion-easing-standard) both;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
 :focus-visible {
   outline-color: var(--color-brand-primary);
 }
@@ -66,6 +124,7 @@ textarea {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;

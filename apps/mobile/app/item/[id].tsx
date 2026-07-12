@@ -13,14 +13,12 @@ import {
   InlineNotice,
 } from "@mythings/ui-mobile";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import {
-  ArrowLeft,
-  CalendarDays,
-  Clock3,
-  MapPin,
-  ShieldCheck,
-  Tag,
-} from "lucide-react-native";
+import ArrowLeft from "lucide-react-native/icons/arrow-left";
+import CalendarDays from "lucide-react-native/icons/calendar-days";
+import Clock3 from "lucide-react-native/icons/clock-3";
+import MapPin from "lucide-react-native/icons/map-pin";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
+import Tag from "lucide-react-native/icons/tag";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 

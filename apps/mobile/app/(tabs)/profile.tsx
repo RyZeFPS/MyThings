@@ -11,17 +11,15 @@ import {
   InlineNotice,
 } from "@mythings/ui-mobile";
 import { useRouter } from "expo-router";
-import {
-  Building2,
-  Check,
-  ChevronRight,
-  FileLock2,
-  LogOut,
-  Plus,
-  RotateCcw,
-  ShieldCheck,
-  UserRound,
-} from "lucide-react-native";
+import Building2 from "lucide-react-native/icons/building-2";
+import Check from "lucide-react-native/icons/check";
+import ChevronRight from "lucide-react-native/icons/chevron-right";
+import FileLock2 from "lucide-react-native/icons/file-lock";
+import LogOut from "lucide-react-native/icons/log-out";
+import Plus from "lucide-react-native/icons/plus";
+import RotateCcw from "lucide-react-native/icons/rotate-ccw";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
+import UserRound from "lucide-react-native/icons/user-round";
 import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 

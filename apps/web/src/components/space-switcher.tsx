@@ -1,7 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Building2, ChevronsUpDown } from "lucide-react";
+import {
+  Building2,
+  ChevronDown,
+  ChevronsUpDown,
+  LoaderCircle,
+  UserRound,
+} from "lucide-react";
 import { useId, useState, useTransition } from "react";
 
 import { changeActiveSpace } from "../../app/actions/account";
@@ -33,6 +39,9 @@ export function SpaceSwitcher({
   const [pending, startTransition] = useTransition();
   const usesRealSpaces = spaces !== undefined;
   const activeSpace = spaces?.find((space) => space.id === activeSpaceId) ?? spaces?.[0];
+  const activeSpaceIsBusiness = usesRealSpaces
+    ? Boolean(activeSpace && activeSpace.kind !== "personal")
+    : mode === "business";
 
   function handleChange(value: string) {
     if (value === CREATE_BUSINESS_SPACE_VALUE) {
@@ -65,13 +74,14 @@ export function SpaceSwitcher({
       <select
         id={controlId}
         aria-label="Cambiar de espacio"
+        aria-describedby={error === null ? undefined : `${controlId}-error`}
         disabled={pending}
         value={usesRealSpaces ? activeSpace?.id : mode}
         onChange={(event) => handleChange(event.target.value)}
         className={
           variant === "business"
             ? "absolute inset-0 size-full cursor-pointer opacity-0"
-            : "ml-2 min-h-10 max-w-44 rounded-control border border-line bg-white px-3 text-sm font-semibold text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
+            : "h-11 min-w-0 flex-1 cursor-pointer appearance-none truncate border-0 bg-transparent py-0 pl-0 pr-7 text-sm font-semibold text-ink outline-none disabled:cursor-wait"
         }
       >
         {usesRealSpaces ? (
@@ -119,10 +129,40 @@ export function SpaceSwitcher({
         </span>
         <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted" />
         {select}
-        {error === null ? null : <span className="sr-only">{error}</span>}
+        {error === null ? null : (
+          <span id={`${controlId}-error`} className="sr-only">
+            {error}
+          </span>
+        )}
       </div>
     );
   }
 
-  return select;
+  return (
+    <div className="group relative flex min-h-11 w-[clamp(10.5rem,14vw,13.5rem)] min-w-0 items-center gap-2 rounded-control border border-line bg-white px-2.5 shadow-[0_1px_2px_rgb(16_24_40_/_0.03)] transition-[border-color,box-shadow,background-color] duration-200 hover:border-brand/25 hover:bg-canvas/35 focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/15">
+      <span
+        aria-hidden
+        className="grid size-7 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand transition-colors duration-200 group-hover:bg-brand/10"
+      >
+        {activeSpaceIsBusiness ? (
+          <Building2 className="size-3.5" />
+        ) : (
+          <UserRound className="size-3.5" />
+        )}
+      </span>
+      {select}
+      <span className="pointer-events-none absolute right-2.5 grid size-5 place-items-center text-muted transition-colors duration-200 group-focus-within:text-brand">
+        {pending ? (
+          <LoaderCircle aria-hidden className="size-3.5 animate-spin" />
+        ) : (
+          <ChevronDown aria-hidden className="size-3.5" />
+        )}
+      </span>
+      {error === null ? null : (
+        <span id={`${controlId}-error`} className="sr-only">
+          {error}
+        </span>
+      )}
+    </div>
+  );
 }

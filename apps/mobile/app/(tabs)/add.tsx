@@ -12,7 +12,8 @@ import {
   InlineNotice,
 } from "@mythings/ui-mobile";
 import { useRouter } from "expo-router";
-import { CheckCircle2, ShieldCheck } from "lucide-react-native";
+import CheckCircle2 from "lucide-react-native/icons/circle-check";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 

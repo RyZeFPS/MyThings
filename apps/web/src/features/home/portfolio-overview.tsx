@@ -104,7 +104,6 @@ export function PortfolioOverview({
   const [range, setRange] = useState<RangeId>("1y");
   const activeRange = ranges[range];
   const [selectedIndex, setSelectedIndex] = useState(activeRange.points.length - 1);
-  const animatedValue = useAnimatedValue(totalValueMinor);
 
   const points = useMemo(() => {
     const values = activeRange.points.map((factor) =>
@@ -147,7 +146,7 @@ export function PortfolioOverview({
     const nextIndex = Math.round(
       (relativeX / Math.max(bounds.width, 1)) * (points.length - 1),
     );
-    setSelectedIndex(nextIndex);
+    setSelectedIndex((current) => (current === nextIndex ? current : nextIndex));
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -161,7 +160,7 @@ export function PortfolioOverview({
   };
 
   return (
-    <Card className="relative overflow-hidden p-5 sm:p-7">
+    <Card className="ui-enter relative overflow-hidden p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-[0_14px_35px_rgb(16_24_40_/_8%)] sm:p-7">
       <div className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-brand/10 blur-3xl" />
       <div className="relative">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -177,16 +176,7 @@ export function PortfolioOverview({
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
               Valor actual
             </p>
-            <p aria-live="polite" className="sr-only">
-              {formatMoney(totalValueMinor, currency)}
-            </p>
-            <p
-              aria-hidden
-              data-testid="portfolio-value"
-              className="mt-1 text-4xl font-bold tabular-nums tracking-[-0.055em] text-ink sm:text-5xl"
-            >
-              {formatMoney(animatedValue, currency)}
-            </p>
+            <AnimatedMoney currency={currency} target={totalValueMinor} />
             <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-success">
               <span className="grid size-6 place-items-center rounded-full bg-success/10">
                 <ArrowUpRight aria-hidden className="size-3.5" />
@@ -206,7 +196,7 @@ export function PortfolioOverview({
                 type="button"
                 aria-pressed={range === rangeId}
                 onClick={() => selectRange(rangeId)}
-                className={`min-h-8 rounded-full px-3 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-brand ${
+                className={`min-h-8 rounded-full px-3 text-xs font-bold transition-[background-color,color,transform] duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-brand ${
                   range === rangeId
                     ? "bg-ink text-white"
                     : "text-muted hover:bg-brand-soft hover:text-brand"
@@ -225,19 +215,20 @@ export function PortfolioOverview({
           onKeyDown={handleKeyDown}
           onPointerLeave={() => setSelectedIndex(points.length - 1)}
           onPointerMove={handlePointerMove}
-          className="relative mt-7 overflow-hidden rounded-collection border border-brand/10 bg-[linear-gradient(180deg,rgb(238_244_255_/_0.85),rgb(255_255_255_/_0.7))] px-2 pt-8 outline-none focus-visible:ring-2 focus-visible:ring-brand/35"
+          className="relative mt-7 overflow-hidden rounded-collection border border-brand/10 bg-[linear-gradient(180deg,rgb(238_244_255_/_0.85),rgb(255_255_255_/_0.7))] px-2 pt-8 outline-none transition-[border-color,box-shadow] duration-200 hover:border-brand/20 hover:shadow-inner focus-visible:ring-2 focus-visible:ring-brand/35"
         >
           {selectedPoint ? (
             <div
-              className="pointer-events-none absolute top-2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-brand/15 bg-white px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm"
+              className="pointer-events-none absolute top-2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-brand/15 bg-white px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm transition-[left] duration-150"
               style={{
-                left: `${Math.min(Math.max((selectedPoint.x / chartWidth) * 100, 12), 88)}%`,
+                left: `clamp(4.75rem, ${(selectedPoint.x / chartWidth) * 100}%, calc(100% - 4.75rem))`,
               }}
             >
               {selectedPoint.date} · {formatMoney(selectedPoint.value, currency)}
             </div>
           ) : null}
           <svg
+            key={range}
             aria-hidden
             className="h-40 w-full overflow-visible"
             preserveAspectRatio="none"
@@ -261,10 +252,16 @@ export function PortfolioOverview({
                 strokeWidth="1"
               />
             ))}
-            <path d={areaPath} fill="url(#portfolio-area)" />
             <path
+              className="portfolio-chart-area"
+              d={areaPath}
+              fill="url(#portfolio-area)"
+            />
+            <path
+              className="portfolio-chart-line"
               d={linePath}
               fill="none"
+              pathLength="1"
               stroke="#155EEF"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -301,6 +298,13 @@ export function PortfolioOverview({
           </div>
         </div>
 
+        {selectedPoint ? (
+          <p aria-atomic="true" aria-live="polite" className="sr-only">
+            Punto seleccionado: {selectedPoint.date},{" "}
+            {formatMoney(selectedPoint.value, currency)}
+          </p>
+        ) : null}
+
         <p className="mt-3 text-[11px] leading-5 text-muted">
           Histórico simulado a partir de valores manuales · no es una tasación.
         </p>
@@ -312,6 +316,25 @@ export function PortfolioOverview({
         </div>
       </div>
     </Card>
+  );
+}
+
+function AnimatedMoney({ currency, target }: { currency: string; target: number }) {
+  const animatedValue = useAnimatedValue(target);
+
+  return (
+    <>
+      <p aria-live="polite" className="sr-only">
+        {formatMoney(target, currency)}
+      </p>
+      <p
+        aria-hidden
+        data-testid="portfolio-value"
+        className="mt-1 text-4xl font-bold tabular-nums tracking-[-0.055em] text-ink sm:text-5xl"
+      >
+        {formatMoney(animatedValue, currency)}
+      </p>
+    </>
   );
 }
 

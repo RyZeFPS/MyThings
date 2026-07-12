@@ -10,14 +10,12 @@ import {
   Metric,
 } from "@mythings/ui-mobile";
 import { useRouter } from "expo-router";
-import {
-  ArrowLeftRight,
-  ChevronRight,
-  Clock3,
-  PackagePlus,
-  ShieldCheck,
-  Wrench,
-} from "lucide-react-native";
+import ArrowLeftRight from "lucide-react-native/icons/arrow-left-right";
+import ChevronRight from "lucide-react-native/icons/chevron-right";
+import Clock3 from "lucide-react-native/icons/clock-3";
+import PackagePlus from "lucide-react-native/icons/package-plus";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
+import Wrench from "lucide-react-native/icons/wrench";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { PageHeading } from "../../src/components/page-heading";

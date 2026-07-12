@@ -1,4 +1,6 @@
-import { Camera, House, Laptop } from "lucide-react-native";
+import Camera from "lucide-react-native/icons/camera";
+import House from "lucide-react-native/icons/house";
+import Laptop from "lucide-react-native/icons/laptop";
 import { View } from "react-native";
 
 import { categoryPalette } from "../lib/mobile-view-model";

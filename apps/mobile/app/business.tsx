@@ -15,7 +15,11 @@ import {
   InlineNotice,
 } from "@mythings/ui-mobile";
 import { useRouter } from "expo-router";
-import { ArrowLeft, Building2, MapPin, UsersRound, Wrench } from "lucide-react-native";
+import ArrowLeft from "lucide-react-native/icons/arrow-left";
+import Building2 from "lucide-react-native/icons/building-2";
+import MapPin from "lucide-react-native/icons/map-pin";
+import UsersRound from "lucide-react-native/icons/users-round";
+import Wrench from "lucide-react-native/icons/wrench";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { statusLabels } from "../src/lib/mobile-view-model";
