@@ -19,10 +19,21 @@ import { ArrowLeft, Building2, MapPin, UsersRound, Wrench } from "lucide-react-n
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { statusLabels } from "../src/lib/mobile-view-model";
+import { useAuthSession } from "../src/state/auth-session";
 
 export default function BusinessScreen() {
   const router = useRouter();
-  const space = demoSpaces.find((candidate) => candidate.id === BUSINESS_SPACE_ID);
+  const { account, changeActiveSpace, configured } = useAuthSession();
+  const demoSpace = demoSpaces.find((candidate) => candidate.id === BUSINESS_SPACE_ID);
+  const space =
+    account?.spaces.find(
+      (candidate) =>
+        candidate.id === account.activeSpaceId &&
+        (candidate.kind === "business" || candidate.kind === "team"),
+    ) ??
+    account?.spaces.find(
+      (candidate) => candidate.kind === "business" || candidate.kind === "team",
+    );
   const summary = calculatePortfolioSummary(
     demoBusinessItems,
     BUSINESS_SPACE_ID,
@@ -35,6 +46,40 @@ export default function BusinessScreen() {
     (item) => item.status === "maintenance",
   ).length;
 
+  async function returnToPersonalSpace() {
+    const personalSpace = account?.spaces.find(
+      (candidate) => candidate.kind === "personal",
+    );
+    if (personalSpace !== undefined) await changeActiveSpace(personalSpace.id);
+    router.replace("/profile");
+  }
+
+  if (configured && account === null) {
+    return (
+      <AppScreen scroll={false}>
+        <View style={styles.loadingState}>
+          <AppText tone="secondary" variant="small">
+            Cargando el espacio empresarial…
+          </AppText>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  if (configured && space === undefined) {
+    return (
+      <AppScreen edges={["top", "bottom", "left", "right"]}>
+        <InlineNotice tone="warning">
+          Aún no tienes un espacio empresarial activo.
+        </InlineNotice>
+        <AppButton onPress={() => router.replace("/spaces/new")}>Crear empresa</AppButton>
+        <AppButton onPress={() => router.replace("/profile")} variant="ghost">
+          Volver al perfil
+        </AppButton>
+      </AppScreen>
+    );
+  }
+
   return (
     <AppScreen
       contentContainerStyle={styles.screen}
@@ -44,7 +89,7 @@ export default function BusinessScreen() {
         <Pressable
           accessibilityLabel="Volver al perfil"
           accessibilityRole="button"
-          onPress={() => router.replace("/profile")}
+          onPress={() => void returnToPersonalSpace()}
           style={({ pressed }) => [
             styles.backButton,
             pressed ? styles.pressed : undefined,
@@ -61,9 +106,11 @@ export default function BusinessScreen() {
         </View>
         <View style={styles.headerCopy}>
           <AppText tone="secondary" variant="caption">
-            ESPACIO EMPRESA · SOLO LECTURA
+            ESPACIO {space?.kind === "team" ? "EQUIPO" : "EMPRESA"} · DATOS DEMO
           </AppText>
-          <AppText variant="h1">{space?.name ?? "Norte Studio"}</AppText>
+          <AppText variant="h1">
+            {space?.name ?? demoSpace?.name ?? "Norte Studio"}
+          </AppText>
           <AppText tone="secondary" variant="small">
             Inventario operativo más denso, con la misma identidad visual y sin mezclar el
             espacio personal.
@@ -93,7 +140,7 @@ export default function BusinessScreen() {
       <View style={styles.contextStrip}>
         <View style={styles.contextItem}>
           <UsersRound color={colors.textSecondary} size={17} strokeWidth={2} />
-          <AppText variant="caption">{space?.memberCount ?? 0} miembros</AppText>
+          <AppText variant="caption">{space?.role ?? "owner"}</AppText>
         </View>
         <View style={styles.contextDivider} />
         <View style={styles.contextItem}>
@@ -180,7 +227,7 @@ export default function BusinessScreen() {
         </AppCard>
       </View>
 
-      <AppButton onPress={() => router.replace("/profile")} variant="secondary">
+      <AppButton onPress={() => void returnToPersonalSpace()} variant="secondary">
         Volver al espacio personal
       </AppButton>
     </AppScreen>
@@ -218,6 +265,11 @@ function BusinessMetric({
 }
 
 const styles = StyleSheet.create({
+  loadingState: {
+    alignItems: "center",
+    flex: 1,
+    justifyContent: "center",
+  },
   screen: {
     gap: spacing[5],
   },
