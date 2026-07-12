@@ -1785,19 +1785,19 @@ instalar.
 
 ## 23. Estado de implementación
 
-| Hito                         | Estado    | Notas                                                                                                                                                                                                                                                                                          |
-| ---------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0. Fundaciones               | En cierre | Monorepo, scripts, CI, Supabase local y ADR implementados. `pnpm check` pasa; falta ejecutar pgTAP con Docker y validar una sesión nativa.                                                                                                                                                     |
-| 1. Design system y prototipo | En cierre | Web y móvil comparten tokens, seed, navegación, alta, persistencia local, detalle, selector y modo empresa. E2E web y revisión visual pasan; falta smoke en dispositivo o emulador nativo.                                                                                                     |
-| 2. Auth y espacios           | En curso  | Proyecto remoto conectado; registro, contraseña, recuperación, magic link, sesiones web, selector real y creación/cambio de empresa implementados. Las 19 pruebas pgTAP, RLS, Storage privado y tipos generados están verificados. Falta completar Auth en Expo y validar dos sesiones reales. |
-| 3. Objeto vertical           | Pendiente |                                                                                                                                                                                                                                                                                                |
-| 4. Privacidad y publicación  | Pendiente |                                                                                                                                                                                                                                                                                                |
-| 5. Préstamo y transferencia  | Pendiente |                                                                                                                                                                                                                                                                                                |
-| 6. Confianza y robo          | Pendiente |                                                                                                                                                                                                                                                                                                |
-| 7. Empresa                   | Pendiente |                                                                                                                                                                                                                                                                                                |
-| 8. Beta y endurecimiento     | Pendiente |                                                                                                                                                                                                                                                                                                |
+| Hito                         | Estado    | Notas                                                                                                                                                                                                                                                                                                    |
+| ---------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0. Fundaciones               | En cierre | Monorepo, scripts, CI, Supabase local y ADR implementados. `pnpm check` pasa; falta ejecutar pgTAP con Docker y validar una sesión nativa.                                                                                                                                                               |
+| 1. Design system y prototipo | En cierre | Web y móvil comparten tokens, seed, navegación, alta, persistencia local, detalle, selector y modo empresa. E2E web y revisión visual pasan; falta smoke en dispositivo o emulador nativo.                                                                                                               |
+| 2. Auth y espacios           | En cierre | Proyecto remoto conectado; registro, contraseña, recuperación, magic link, sesiones web/Expo, selector real y creación/cambio de empresa implementados. Las 19 pruebas pgTAP, RLS, Storage privado y tipos generados están verificados. Falta validar el deep link en dispositivo y dos sesiones reales. |
+| 3. Objeto vertical           | Pendiente |                                                                                                                                                                                                                                                                                                          |
+| 4. Privacidad y publicación  | Pendiente |                                                                                                                                                                                                                                                                                                          |
+| 5. Préstamo y transferencia  | Pendiente |                                                                                                                                                                                                                                                                                                          |
+| 6. Confianza y robo          | Pendiente |                                                                                                                                                                                                                                                                                                          |
+| 7. Empresa                   | Pendiente |                                                                                                                                                                                                                                                                                                          |
+| 8. Beta y endurecimiento     | Pendiente |                                                                                                                                                                                                                                                                                                          |
 
-### Verificación del 11 de julio de 2026
+### Verificación del 12 de julio de 2026
 
 - `pnpm check`: formato, lint, TypeScript estricto, pruebas unitarias y builds web/móvil
   correctos.
@@ -1815,6 +1815,9 @@ instalar.
 - La web permite registro, acceso con contraseña, recuperación PKCE y magic link
   alternativo. También permite crear espacios empresariales mediante el RPC autorizado y
   cambiar entre los espacios reales de la cuenta. La suite contiene 37 pruebas unitarias.
+- Expo comparte la cuenta real, protege sus rutas, persiste la sesión, procesa deep links
+  de confirmación/recuperación y permite crear o cambiar espacios. La configuración y la
+  prueba manual están documentadas en `docs/mobile-auth.md`.
 
 ## 24. Primera tarea para Codex
 
